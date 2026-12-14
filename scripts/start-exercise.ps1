@@ -17,7 +17,7 @@ git -C $ExerciseDir commit -qm "feat: initial greeting implementation"
 
 Push-Location $ExerciseDir
 try {
-  git syspec init --mode embedded --embedded-dir .specs --specs "specs/**/*.md" --json | Out-Null
+  git syspec init --mode embedded --embedded-dir .specs --json | Out-Null
   New-Item -ItemType Directory -Force ".specs\specs" | Out-Null
   Set-Content -Path ".specs\specs\greeting.md" -Value "# Greeting Specification`n`nOutput exact text: ``Hello, World!``"
   git -C .specs config user.name "Spec Author"

@@ -16,7 +16,7 @@ EOF
 git -C "$EXERCISE_DIR" add greeting.txt
 git -C "$EXERCISE_DIR" commit -qm "feat: initial greeting implementation"
 
-(cd "$EXERCISE_DIR" && git syspec init --mode embedded --embedded-dir .specs --specs "specs/**/*.md" --json >/dev/null)
+(cd "$EXERCISE_DIR" && git syspec init --mode embedded --embedded-dir .specs --json >/dev/null)
 
 mkdir -p "$EXERCISE_DIR/.specs/specs"
 cat > "$EXERCISE_DIR/.specs/specs/greeting.md" <<'EOF'

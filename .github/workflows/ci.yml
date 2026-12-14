@@ -11,17 +11,54 @@ permissions:
   pull-requests: write
 
 jobs:
-  syspec-drift:
-    name: Verify Spec Alignment
+  verify-starter-exercise:
+    name: Verify Starter Exercise & Action
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: andreac998/git-syspec-action@v1
+      - name: Bootstrap git-syspec binary via official action
+        continue-on-error: true
+        uses: andreac998/git-syspec-action@v1
         with:
-          fetch: true
+          fetch: false
+          fail-on-drift: false
+          comment-pr: never
+          job-summary: false
+          annotations: false
+
+      - name: Launch didactic SPEC_DRIFT exercise
+        run: bash scripts/start-exercise.sh ./demo-exercise
+
+      - name: Verify didactic SPEC_DRIFT exits 2
+        id: drifted
+        continue-on-error: true
+        uses: andreac998/git-syspec-action@v1
+        with:
+          working-directory: demo-exercise
+          fetch: false
+          fail-on-drift: true
+          comment-pr: never
+
+      - name: Complete the 4-step exercise
+        run: |
+          test "${{ steps.drifted.outputs.exit-code }}" = "2"
+          test "${{ steps.drifted.outputs.has-blocking-drift }}" = "true"
+          cd demo-exercise
+          echo "Hello, git-syspec!" > greeting.txt
+          git add greeting.txt
+          git commit -m "feat: update greeting to Hello, git-syspec!"
+          git syspec mark --spec specs/greeting.md --commit HEAD --files-mode merge --stage
+          git commit -m "chore(syspec): align greeting spec"
+
+      - name: Verify aligned exercise passes (exit 0)
+        id: aligned
+        uses: andreac998/git-syspec-action@v1
+        with:
+          working-directory: demo-exercise
+          fetch: false
           fail-on-drift: true
           comment-pr: auto
           job-summary: true
