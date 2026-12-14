@@ -8,7 +8,7 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "andreac998.vscode-git-syspec"
+        "andreac998.git-syspec-vscode"
       ]
     }
   }
