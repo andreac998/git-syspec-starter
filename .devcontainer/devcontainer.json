@@ -1,0 +1,15 @@
+{
+  "name": "git-syspec Starter",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/install-syspec.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "andreac998.vscode-git-syspec"
+      ]
+    }
+  }
+}
