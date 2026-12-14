@@ -39,8 +39,8 @@
       "specSha256": "9a2423ef598640fc623e7a508f5ca4809a4abc89589f6dff8350f982c10c48c2",
       "specCommitSha": "dd665e68f6aabd82b092daab70bd661eb56c0c1b",
       "filterFingerprint": "569cbf77087f3db9d834f4b22e4e0e5335bc9f4ae2e8bcee1bf19e6978c573cc",
-      "commitSha": "445815b2d72dc562428886fe3b8409f017f54421",
-      "markedAt": "2026-12-14T21:47:24Z",
+      "commitSha": "91bfcd4621fda3ceaacd736deee869962cddc02c",
+      "markedAt": "2026-12-14T21:48:52Z",
       "files": [
         ".devcontainer/devcontainer.json",
         ".devcontainer/install-syspec.sh",
@@ -52,6 +52,12 @@
         "scripts/start-exercise.sh"
       ],
       "history": [
+        {
+          "specSha256": "9a2423ef598640fc623e7a508f5ca4809a4abc89589f6dff8350f982c10c48c2",
+          "specCommitSha": "dd665e68f6aabd82b092daab70bd661eb56c0c1b",
+          "commitSha": "445815b2d72dc562428886fe3b8409f017f54421",
+          "markedAt": "2026-12-14T21:47:24Z"
+        },
         {
           "specSha256": "9a2423ef598640fc623e7a508f5ca4809a4abc89589f6dff8350f982c10c48c2",
           "specCommitSha": "dd665e68f6aabd82b092daab70bd661eb56c0c1b",
